@@ -1,0 +1,327 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono&family=Inter:wght@400;500&family=Playfair+Display:wght@400;500&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: #f4f0e8;
+    color: #403a35;
+    font-family: "Inter", sans-serif;
+}
+
+.app {
+    width: 90%;
+    max-width: 760px;
+    margin: auto;
+    padding: 55px 0 70px;
+}
+
+header {
+    margin-bottom: 45px;
+    text-align: center;
+}
+
+header h1,
+.write-section h2,
+.capsules-section h2,
+.capsule h3 {
+    font-family: "Playfair Display", serif;
+    font-weight: 500;
+}
+
+header h1 {
+    margin-bottom: 8px;
+    font-size: 52px;
+    letter-spacing: -2px;
+}
+
+header p {
+    color: #726a63;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.write-section,
+.capsule {
+    border: 1px solid #e4ddd5;
+    background: #faf8f5;
+}
+
+.write-section {
+    padding: 32px;
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(70, 60, 50, 0.04);
+}
+
+.write-section h2 {
+    margin-bottom: 18px;
+    font-size: 26px;
+}
+
+textarea {
+    display: block;
+    width: 100%;
+    min-height: 155px;
+    padding: 18px;
+    border: 1px solid #e1dad2;
+    border-radius: 14px;
+    background: #f7f4f0;
+    color: inherit;
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+textarea::placeholder {
+    color: #766e67;
+}
+
+textarea:focus {
+    border-color: #aaa097;
+    background: #fff;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+button:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #766358;
+    outline-offset: 3px;
+}
+
+.write-section h3 {
+    margin: 28px 0 14px;
+    color: #625b55;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.time-options {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.time-btn {
+    flex: 1;
+    min-width: 0;
+    padding: 16px 10px;
+    border: 1px solid #e3ddd6;
+    border-radius: 14px;
+    background: #f4f0eb;
+    font-size: 19px;
+}
+
+.time-label {
+    display: block;
+    margin-top: 6px;
+    color: #625b55;
+    font-family: "DM Mono", monospace;
+    font-size: 11px;
+}
+
+.time-btn:hover {
+    transform: translateY(-3px);
+    background: #eee9e3;
+}
+
+.time-btn[aria-pressed="true"] {
+    transform: translateY(-2px);
+    border-color: #9d9187;
+    background: #ddd3c8;
+}
+
+#sealBtn,
+.open-btn {
+    min-height: 44px;
+    border: 0;
+    background: #4b443e;
+    color: #f8f5f1;
+}
+
+#sealBtn {
+    width: 100%;
+    padding: 15px;
+    border-radius: 13px;
+    font-size: 14px;
+    letter-spacing: 0.2px;
+}
+
+.open-btn {
+    margin-top: 14px;
+    padding: 10px 16px;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+#sealBtn:hover,
+.open-btn:hover {
+    transform: translateY(-2px);
+    background: #332e2a;
+}
+
+#statusMessage:not(:empty) {
+    margin-top: 14px;
+    color: #625b55;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.capsules-section {
+    margin-top: 50px;
+}
+
+.capsules-section h2 {
+    margin-bottom: 18px;
+    font-size: 27px;
+}
+
+.capsule {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 20px 22px;
+    border-radius: 16px;
+}
+
+.capsule-info {
+    min-width: 0;
+}
+
+.capsule-info h3 {
+    margin-bottom: 5px;
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+.capsule-info p,
+.thought-date {
+    color: #726a63;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.empty-message {
+    padding: 40px 20px;
+    border-top: 1px solid #ded7d0;
+    border-bottom: 1px solid #ded7d0;
+    color: #726a63;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.capsule.opened {
+    display: block;
+    padding: 28px;
+}
+
+.opening-icon {
+    margin-bottom: 12px;
+    font-size: 28px;
+}
+
+.capsule.opened h3 {
+    margin-bottom: 18px;
+    font-size: 20px;
+}
+
+.thought-text {
+    margin-bottom: 18px;
+    color: #4a433d;
+    font-family: "Playfair Display", serif;
+    font-size: 20px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.thought-date {
+    font-family: "DM Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.3px;
+}
+
+.delete-btn {
+    display: block;
+    min-height: 44px;
+    margin-top: 6px;
+    padding: 8px 10px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: #80483f;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.delete-btn:hover {
+    border-color: #e4cec7;
+    background: #f4e8e3;
+}
+
+.delete-btn:active {
+    background: #ecd9d2;
+}
+
+.delete-btn:focus-visible {
+    outline: 2px solid #80483f;
+    outline-offset: 2px;
+}
+
+.capsule.opened .delete-btn {
+    margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+    .app {
+        width: 92%;
+        padding-top: 35px;
+    }
+
+    header h1 {
+        font-size: 45px;
+    }
+
+    .write-section,
+    .capsule.opened {
+        padding: 22px;
+    }
+
+    .time-options {
+        gap: 8px;
+    }
+
+    .time-btn {
+        padding: 14px 5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    button {
+        transition: none;
+    }
+
+    button:hover,
+    .time-btn[aria-pressed="true"] {
+        transform: none;
+    }
+}

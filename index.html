@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nost</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="app">
+        <header>
+            <h1>nost</h1>
+            <p>leave a thought behind. meet it again someday.</p>
+        </header>
+
+        <main>
+            <section class="write-section">
+                <h2><label for="thoughtInput">What's on your mind?</label></h2>
+
+                <textarea id="thoughtInput" placeholder="write your thoughts."></textarea>
+
+                <h3 id="durationLabel">When should this thought come back?</h3>
+
+                <div class="time-options" role="group" aria-labelledby="durationLabel">
+                    <button type="button" class="time-btn" data-days="30" aria-pressed="false">
+                        <span aria-hidden="true">🌱</span>
+                        <span class="time-label">30 days</span>
+                    </button>
+                    <button type="button" class="time-btn" data-days="60" aria-pressed="false">
+                        <span aria-hidden="true">🌙</span>
+                        <span class="time-label">60 days</span>
+                    </button>
+                    <button type="button" class="time-btn" data-days="90" aria-pressed="false">
+                        <span aria-hidden="true">✨</span>
+                        <span class="time-label">90 days</span>
+                    </button>
+                </div>
+
+                <button type="button" id="sealBtn">Seal this thought 💌</button>
+                <p id="statusMessage" role="status"></p>
+            </section>
+
+            <section class="capsules-section">
+                <h2>Your thoughts</h2>
+
+                <div id="capsulesContainer">
+                    <p class="empty-message">
+                        No thoughts yet. Leave something for your future self 🤍
+                    </p>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
